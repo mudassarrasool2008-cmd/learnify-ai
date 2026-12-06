@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnify AI — Learn Everything</title>
+<meta name="description" content="A free learning hub for AI, engineering, education, filmmaking, video editing and online earning.">
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233d;--ink:#f4f7ff;--muted:#aab6d0;--line:#293653;--a:#7c9cff;--b:#5de0c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1b2c54 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:#0b1020eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:5}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;font-size:21px;letter-spacing:-.5px}.brand span{color:var(--b)}.nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:65px 0 35px;text-align:center}.pill{display:inline-block;border:1px solid #3d527e;color:#c7d6ff;background:#172342;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:20px 0 14px}.grad{background:linear-gradient(90deg,#8ba7ff,#61e5c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:680px;margin:0 auto 26px}.search{display:flex;max-width:720px;margin:0 auto;background:white;border-radius:14px;padding:6px;box-shadow:0 15px 50px #0005}.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 14px;font-size:15px;color:#172033}.search button,.btn{border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(120deg,#7c9cff,#5de0c1);color:#081326;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.note{color:#91a1c2;font-size:12px;margin-top:12px}.section{padding:34px 0}.section h2{font-size:27px;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:17px;padding:20px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#627bb8}.emoji{font-size:27px}.card h3{margin:9px 0 5px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0 0 13px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#202d49;color:#c7d6ff;border-radius:99px;padding:5px 10px;font-size:12px;border:1px solid #33476e;cursor:pointer}.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tool{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.tool small{display:block;color:var(--muted)}.tool a{color:#9db4ff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.result{display:none;margin:20px auto 0;max-width:720px;text-align:left;background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px}.result.show{display:block}.result a{color:#9db4ff}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:35px}.footer a{color:#a9bcff}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.nav a{margin-left:9px;font-size:12px}.tools{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 14px}.grid{grid-template-columns:1fr}.nav{height:60px}.nav a{display:none}.hero{padding:48px 0 25px}.search button{padding:11px 13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">Learnify<span>AI</span></div><nav><a href="#topics">Topics</a><a href="#tools">Free tools</a><a href="#about">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="pill">YOUR EVERYDAY LEARNING HUB</div>
+<h1>Learn anything.<br><span class="grad">Build your future.</span></h1>
+<p class="sub">Explore practical guides for AI, engineering, education, filmmaking, video editing and online earning — all in one place.</p>
+<div class="search"><input id="q" type="search" placeholder="Search a topic, e.g. Python, algebra, video editing…" aria-label="Search learning topics"><button onclick="searchTopics()">Search</button></div>
+<div class="note">Try a topic or choose a learning category below.</div>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+<section class="section" id="topics"><h2>Explore learning categories</h2><p class="lead">Choose a subject and start with a clear learning path.</p>
+<div class="grid" id="cards">
+<article class="card" data-terms="ai artificial intelligence chatgpt prompts machine learning"><div class="emoji">🤖</div><h3>AI & Smart Tools</h3><p>Understand AI, write better prompts, explore machine learning and build useful projects.</p><div class="chips"><span class="chip" onclick="fill('ChatGPT prompts')">ChatGPT</span><span class="chip" onclick="fill('Machine learning')">Machine learning</span></div></article>
+<article class="card" data-terms="engineering civil mechanical electrical computer coding"><div class="emoji">⚙️</div><h3>Engineering & Tech</h3><p>Learn engineering fundamentals, coding, electronics, mechanics and technical concepts.</p><div class="chips"><span class="chip" onclick="fill('Electrical engineering')">Electrical</span><span class="chip" onclick="fill('Python coding')">Coding</span></div></article>
+<article class="card" data-terms="education school university science math english study"><div class="emoji">🎓</div><h3>Education & Study</h3><p>Study notes, science explanations, mathematics, English practice and exam preparation.</p><div class="chips"><span class="chip" onclick="fill('Algebra')">Math</span><span class="chip" onclick="fill('English grammar')">English</span></div></article>
+<article class="card" data-terms="film movie drama script story dialogue filmmaking camera"><div class="emoji">🎬</div><h3>Movie & Drama Making</h3><p>Develop story ideas, screenplays, dialogue, scenes, shot lists and production plans.</p><div class="chips"><span class="chip" onclick="fill('Movie screenplay')">Screenwriting</span><span class="chip" onclick="fill('Camera shots')">Camera shots</span></div></article>
+<article class="card" data-terms="video editing capcut premiere montage subtitles color grading"><div class="emoji">✂️</div><h3>Video Editing Studio</h3><p>Learn editing workflows, cuts, captions, sound, transitions and colour correction.</p><div class="chips"><span class="chip" onclick="fill('CapCut tutorial')">CapCut</span><span class="chip" onclick="fill('Color grading')">Color grading</span></div></article>
+<article class="card" data-terms="earning freelancing business youtube digital marketing income"><div class="emoji">💡</div><h3>Online Earning</h3><p>Explore freelancing, content creation, digital marketing and realistic online business skills.</p><div class="chips"><span class="chip" onclick="fill('Freelancing for beginners')">Freelancing</span><span class="chip" onclick="fill('YouTube growth')">YouTube</span></div></article>
+</div></section>
+<section class="section" id="tools"><h2>Useful free learning tools</h2><p class="lead">External services may have paid plans or usage limits; check their terms before use.</p>
+<div class="tools">
+<div class="tool"><div><b>freeCodeCamp</b><small>Free coding lessons and projects</small></div><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="tool"><div><b>Khan Academy</b><small>Math, science and study lessons</small></div><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="tool"><div><b>Canva</b><small>Design and simple video projects</small></div><a href="https://www.canva.com/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="tool"><div><b>CapCut</b><small>Video editing tutorials and tools</small></div><a href="https://www.capcut.com/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="tool"><div><b>Google AI learning</b><small>AI concepts and learning resources</small></div><a href="https://ai.google/education/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="tool"><div><b>MIT OpenCourseWare</b><small>Open university course materials</small></div><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">Open ↗</a></div>
+</div></section>
+<section class="section" id="about"><h2>About Learnify AI</h2><p class="lead">A growing learning project designed to make useful knowledge easier to discover. New original tutorials, examples and learning paths can be added over time.</p><div class="card"><b>Important:</b><p style="margin:6px 0 0">This starter website searches its built-in topic categories and links to learning resources. It is not yet a live AI chatbot, a full video editor, or a database of every answer. A real AI assistant or browser-based editing system needs additional services, backend development and may involve usage costs.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap">© 2026 Learnify AI · Learn responsibly · <a href="#about">About this project</a></div></footer>
+<script>
+function fill(v){document.getElementById('q').value=v;searchTopics()}
+function searchTopics(){
+ const q=document.getElementById('q').value.trim().toLowerCase(), cards=[...document.querySelectorAll('#cards .card')], box=document.getElementById('result');
+ if(!q){box.className='result show';box.innerHTML='<b>Type a topic to search.</b>';return}
+ const matches=cards.filter(c=>(c.innerText+' '+c.dataset.terms).toLowerCase().includes(q)||q.split(/\s+/).some(w=>w.length>2&&(c.innerText+' '+c.dataset.terms).toLowerCase().includes(w)));
+ cards.forEach(c=>c.style.display=matches.includes(c)?'block':'none');
+ box.className='result show';
+ box.innerHTML=matches.length?'<b>Matching learning areas:</b><ul>'+matches.map(c=>'<li>'+c.querySelector('h3').innerText+' — scroll down to explore this category.</li>').join('')+'</ul>':'<b>No exact category match yet.</b><p>Try a broader term such as AI, engineering, education, movie, editing or earning.</p>';
+ document.getElementById('topics').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')searchTopics()});
+</script>
+</body></html>
